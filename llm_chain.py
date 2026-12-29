@@ -36,8 +36,10 @@ PROVIDERS: list[dict] = [
     {
         "name": "deepseek",
         "url": "https://api.deepseek.com/v1/chat/completions",
-        "model": "deepseek-chat",
+        "model": "deepseek-flash",
         "env": "DEEPSEEK_API_KEY",
+        # Thinking is on by default and ignores temperature; deepseek-chat ran without it.
+        "extra_body": {"thinking": {"type": "disabled"}},
     },
     {
         "name": "openai",
@@ -77,6 +79,7 @@ class LLMChain:
             ],
             "temperature": self.temperature,
             "response_format": {"type": "json_object"},
+            **provider.get("extra_body", {}),
         }
         r = requests.post(provider["url"], headers=headers, json=body, timeout=self.timeout)
         r.raise_for_status()

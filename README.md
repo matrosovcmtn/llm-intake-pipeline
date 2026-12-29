@@ -55,7 +55,7 @@ result = chain.call(system=..., user=..., schema_keys=["score"])
 
 | Priority | Provider | Model | Env var |
 |----------|----------|-------|---------|
-| 1 | DeepSeek | `deepseek-chat` | `DEEPSEEK_API_KEY` |
+| 1 | DeepSeek | `deepseek-flash` | `DEEPSEEK_API_KEY` |
 | 2 | OpenAI | `gpt-4o-mini` | `OPENAI_API_KEY` |
 
 Add more providers by editing `PROVIDERS` in `llm_chain.py` — any OpenAI-compatible API works.
